@@ -1,0 +1,251 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- 🌐 CivicTrigger Global Styling ---- */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* ✅ Prevents right-side gap */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -------- BASE STYLES -------- */
+@layer base {
+  body {
+    @apply text-slate-900 font-sans transition-colors duration-700 ease-in-out;
+    font-family: "Inter", system-ui, sans-serif;
+    background: linear-gradient(-45deg, #8ecae6, #90e0ef, #bde0fe, #caf0f8);
+    background-size: 400% 400%;
+    animation: gradientFlow 18s ease infinite;
+  }
+
+  /* 🌙 Dark Mode Base */
+  .dark body {
+    background: linear-gradient(-45deg, #0b132b, #1c2541, #3a506b, #5bc0be);
+    background-size: 400% 400%;
+    animation: gradientFlowDark 20s ease infinite;
+    @apply text-white;
+  }
+
+  /* 🧭 Scrollbar (subtle and modern) */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/30 rounded-full hover:bg-white/60 transition-colors;
+  }
+
+  /* ✨ Text Selection */
+  ::selection {
+    @apply bg-[#0096c7]/80 text-white;
+  }
+
+  /* 🪶 Smooth Transitions */
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}
+
+/* -------- COMPONENT STYLES -------- */
+@layer components {
+  /* 🌫️ Glass Effect Cards */
+  .glass {
+    @apply bg-white/30 backdrop-blur-md shadow-lg rounded-2xl border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-gray-800/70 border border-gray-700 backdrop-blur-md;
+  }
+
+  /* 🎯 Buttons */
+  button {
+    @apply transition-all hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* ✨ Glow Buttons */
+  .glow-btn {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.5)];
+  }
+
+  /* 🧱 Floating Cards */
+  .card-hover {
+    @apply transform transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  /* 🧊 Navbar Blur (Adaptive Glass Look) */
+  .navbar-blur {
+    @apply backdrop-blur-lg border-b shadow-md transition-all duration-500;
+  }
+
+  .navbar-blur-light {
+    @apply bg-white/30 border-white/40 backdrop-blur-xl text-[#023047];
+  }
+
+  .navbar-blur-dark {
+    @apply bg-[#1c2541]/70 border-[#3a506b]/60 text-white;
+  }
+
+  /* 🪩 Leaflet Map Container Styling Fix */
+  .leaflet-container {
+    border-radius: 0.75rem; /* rounded-lg */
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* 🧠 Responsive Utilities */
+  .no-select {
+    user-select: none;
+  }
+}
+
+/* -------- ANIMATIONS -------- */
+
+/* 🌈 Light Gradient Animation */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 🌙 Dark Gradient Animation */
+@keyframes gradientFlowDark {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 🌟 Fade In Animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* ⚡ Fade + Scale Animation */
+@keyframes fadeScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fadeScale {
+  animation: fadeScale 1s ease-out forwards;
+}
+
+/* ⬆️ Slide Up */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slideUp {
+  animation: slideUp 1.2s ease-out forwards;
+}
+
+/* ✨ Glow Pulse (for loaders and active cards) */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+}
+.animate-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* 💫 Icon Pop Hover */
+@keyframes iconPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+.icon-hover:hover {
+  animation: iconPop 0.4s ease-in-out;
+}
+
+/* 🌠 Animated Background Utilities */
+.bg-animated {
+  background: linear-gradient(-45deg, #8ecae6, #90e0ef, #bde0fe, #caf0f8);
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease infinite;
+}
+
+.bg-animated-dark {
+  background: linear-gradient(-45deg, #0b132b, #1c2541, #3a506b, #5bc0be);
+  background-size: 400% 400%;
+  animation: gradientFlowDark 20s ease infinite;
+}
+
+/* 🎬 Page Transition Fade */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.5s ease-out;
+}
+.page-exit {
+  opacity: 1;
+}
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 0.3s ease-in;
+}
+
+/* 🧷 Minor Fixes for Smooth Edges */
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
