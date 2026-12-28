@@ -85,3 +85,12 @@ Vite automatically proxies `/api` and `/uploads` requests to `http://localhost:5
 ```bash
 npm --prefix backend test
 ```
+# Screen Shots
+<img width="605" height="403" alt="image" src="https://github.com/user-attachments/assets/2073daff-0cf8-4bc3-93fb-77fcd8212426" />
+<img width="580" height="350" alt="image" src="https://github.com/user-attachments/assets/5257aa83-d5b5-4844-ba12-a303afe40f8a" />
+<img width="480" height="270" alt="image" src="https://github.com/user-attachments/assets/ea517b89-fa9d-466f-b861-a7e0b40cc08b" />
+<img width="757" height="426" alt="image" src="https://github.com/user-attachments/assets/a4fbdadb-6d10-40b6-8eb6-385c32a79642" />
+<img width="808" height="454" alt="image" src="https://github.com/user-attachments/assets/3c9ef520-ebc7-41e7-a2f1-3a65a9dece53" />
+
+
+
