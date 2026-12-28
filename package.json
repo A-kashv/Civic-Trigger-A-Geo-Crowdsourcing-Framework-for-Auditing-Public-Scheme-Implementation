@@ -1,35 +1,35 @@
 {
-  "name": "civictrigger-frontend",
+  "name": "civictrigger-backend",
   "version": "1.0.0",
-  "private": true,
+  "description": "Node.js + Express + MongoDB backend for CivicTrigger: A Geo-Crowdsourcing Framework for Auditing Public Scheme Implementation",
+  "main": "server.js",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "server": "npm --prefix backend run dev",
-    "server:start": "npm --prefix backend start",
-    "seed": "npm --prefix backend run seed"
+    "start": "node server.js",
+    "start:memory": "node server.js --in-memory",
+    "dev": "node --watch server.js",
+    "dev:memory": "node --watch server.js --in-memory",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/api.test.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.80.0",
-    "chart.js": "^4.5.1",
-    "firebase": "^12.5.0",
-    "jspdf": "^3.0.3",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^0.553.0",
-    "react": "^18.2.0",
-    "react-chartjs-2": "^5.3.1",
-    "react-dom": "^18.2.0",
-    "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.26.1",
-    "recharts": "^3.3.0"
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.1",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.14",
-    "vite": "^5.2.10"
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "./node_modules/.cache/mongodb-memory-server"
+    }
   }
 }
