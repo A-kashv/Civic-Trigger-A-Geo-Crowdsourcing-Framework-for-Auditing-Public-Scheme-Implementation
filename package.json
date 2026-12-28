@@ -1,0 +1,35 @@
+{
+  "name": "civictrigger-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "npm --prefix backend run dev",
+    "server:start": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.80.0",
+    "chart.js": "^4.5.1",
+    "firebase": "^12.5.0",
+    "jspdf": "^3.0.3",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.553.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^18.2.0",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.26.1",
+    "recharts": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.2.10"
+  }
+}
